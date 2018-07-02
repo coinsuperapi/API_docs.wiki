@@ -1,2 +1,2 @@
-[See English API document](https://github.com/coinsuperapi/API_docs_en)
-[查看API调用DEMO](https://github.com/coinsuperapi/REST_API_demos)
+* [See English API document](https://github.com/coinsuperapi/API_docs_en)
+* [查看API调用DEMO](https://github.com/coinsuperapi/REST_API_demos)
