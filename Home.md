@@ -18,6 +18,13 @@ Exchange API 是交易所面向外部开发者提供的开发接口。
 
 ## 一、全局规则
 
+#### 接口访问前缀
+
+- 接口访问前缀：https://api.coinsuper.com
+- 接口链接请求示例：
+
+​	如获取个人资产信息：https://api.coinsuper.com/api/v1/asset/userAssetInfo
+
 #### 接口规则
 
 - 采用HTTP方式访问
