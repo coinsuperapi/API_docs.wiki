@@ -448,7 +448,7 @@ POST
     "data":{
             "timestamp":1500000000000,
             "result":{
-                        "orderNo":2134123412
+                        "orderNo":"2134123412"
                      }
            }
 }
@@ -498,7 +498,7 @@ POST
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
-        "orderNo":12341235123412           //  委托单号
+        "orderNo":"12341235123412"           //  委托单号
     }
 }
 ```
@@ -589,7 +589,7 @@ POST
             "timestamp":1500000000123,
             "result":[ 
                         {
-                            "orderNo":123412313,                 //委托订单号
+                            "orderNo":"123412313",                 //委托订单号
                             "action":"SELL",                     //买卖类型  
                             "orderType":"MKT",                   //委托单类型  
                             "priceLimit":"0.00000000",           //委托价格
@@ -688,7 +688,7 @@ POST
             "timestamp":1500000000,
             "result":[
                         { 
-                                    "orderNo":213412341,                       //委托单号
+                                    "orderNo":"213412341",                       //委托单号
                                     "priceLimit": "0.00000000",                //委托价格
                                     "quantity": "1.00000000",                  //委托数量
                                     "symbol":"ETC/BTC",                        //交易币种
