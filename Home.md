@@ -129,7 +129,7 @@ signValue = md5(string);
   "common":{	
     "accesskey":"zhangsan",
     "sign":"acd1761b47fb5d65c1ef9e644adba4fc",
-    "timestamp":1500000000000
+    "timestamp":"1500000000000"
   },
   "data":{
     "symbol":"BTC/USD",
@@ -258,7 +258,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
@@ -275,20 +275,20 @@ POST
     "msg":"success",
     "data":{
 
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
-                        "userNo":12345,
+                        "userNo":"12345",
                         "email":"demouser@demo.domain",
                         "asset"{
                                 "USD":
                                     {
-                                        "total":123,
-                                        "available": 12
+                                        "total":"123",
+                                        "available": "12"
                                     },
                                 "BTC": 
                                     {
-                                        "total":1234,
-                                        "available": 123
+                                        "total":"1234",
+                                        "available": "123"
                                     }
                                 ...
                              }
@@ -324,15 +324,15 @@ POST
 | 字段名        | 填写类型 | 描述                  |
 | ---------- | ---- | ------------------- |
 | symbol     | 必填   | 交易对                 |
-| priceLimit | 必填   | 买入价格                |
+| priceLimit | 必填   | 买入价格(字符串类型)                |
 | orderType  | 必填   | 委托单类型 MKT-市价，LMT-限价 |
-| quantity   | 必填   | 买入数量                |
-| amount     | 必填   | 金额                  |
+| quantity   | 必填   | 买入数量(字符串类型)                |
+| amount     | 必填   | 金额(字符串类型)                  |
 
 ```
 注：
-1. 若orderType=LMT 则priceLimit，quantity为用户输入值，amount为0。
-2. 若orderType=MKT,则priceLimit，quantity传入0，amount为用户输入值。
+1. 若orderType=LMT 则priceLimit，quantity为用户输入值，amount为"0"。
+2. 若orderType=MKT,则priceLimit，quantity传入"0"，amount为用户输入值。
 ```
 
  响应参数: 
@@ -349,15 +349,15 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
         "orderType":"LMT",
         "symbol":"ETC/BTC",
-        "priceLimit":12345.67, 
-        "amount":0,
-        "quantity":2.34
+        "priceLimit":"12345.67", 
+        "amount":"0",
+        "quantity":"2.34"
     }
 }
 ```
@@ -369,7 +369,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "orderNo":"2134123412" 
                      }
@@ -402,10 +402,10 @@ POST
 | 字段名        | 填写类型 | 描述                  |
 | ---------- | ---- | ------------------- |
 | symbol     | 必填   | 交易对                 |
-| priceLimit | 必填   | 买入价格                |
+| priceLimit | 必填   | 卖出价格(字符串类型)                |
 | orderType  | 必填   | 委托单类型：MKT-市价，LMT-限价 |
-| quantity   | 必填   | 卖出数量                |
-| amount     | 必填   | 金额                  |
+| quantity   | 必填   | 卖出数量(字符串类型)                |
+| amount     | 必填   | 金额(字符串类型)                  |
 
 ```
 注：
@@ -426,15 +426,15 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
         "orderType":"LMT",
         "symbol":"ETC/BTC",
-        "priceLimit":12345.67, 
-        "amount":0,
-        "quantity":2.34
+        "priceLimit":"12345.67", 
+        "amount":"0",
+        "quantity":"2.34"
     }
 }
 ```
@@ -446,7 +446,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "orderNo":"2134123412"
                      }
@@ -494,7 +494,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
@@ -510,7 +510,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":{
                         "operate":"success"
                      }
@@ -570,7 +570,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
@@ -668,7 +668,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000,            // 时间戳
+        "timestamp": "1500000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
@@ -685,7 +685,7 @@ POST
     "code":1000,
     "msg":"success",
     "data":{
-            "timestamp":1500000000,
+            "timestamp":"1500000000",
             "result":[
                         { 
                                     "orderNo":"213412341",                       //委托单号
@@ -758,12 +758,12 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
         "symbol":"ETC/BTC",                  //  交易对
-      	"num":1000						   //返回的单号条数（最大不超过1000）
+      	"num":"1000"						   //返回的单号条数（最大不超过1000）
     }
 }
 ```
@@ -775,7 +775,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                   "1603147161792831491",
                   "1603147093327106049",
@@ -831,7 +831,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
@@ -847,7 +847,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-        "timestamp":1500000000000,
+        "timestamp":"1500000000000",
         "result":{
                     "asks":[
                         {
@@ -912,12 +912,12 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
         "symbol":"ETC/BTC",                  //  委托单号列表字符串
-        "num":50                             //  请求条数
+        "num":"50"                             //  请求条数
     }
 }
 ```
@@ -929,7 +929,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-        "timestamp":1500000000000,
+        "timestamp":"1500000000000",
         "result":{
                     "asks":[{"limitPrice":"123.00000000","quantity":"161.1300"},...],
                     "bids":[{"limitPrice":"86.06000000","quantity":"0.7800"},..],
@@ -984,12 +984,12 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
         "symbol":"ETC/BTC",                  //  交易对
-        "num":300                            //  请求条数
+        "num":"300"                            //  请求条数
     }
 }
 ```
@@ -1001,7 +1001,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                             {
                               "close": "0.00205900",
@@ -1009,7 +1009,7 @@ POST
                               "low": "0.00205340",
                               "open": "0.00205660",
                               "volume": "100.1218",
-                              "timestamp": 1500000000000
+                              "timestamp": "1500000000000"
                             },
                             ...
                       ]
@@ -1060,7 +1060,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
     "data":{
@@ -1076,13 +1076,13 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                   {
                   "price": "0.00212320",
                   "tradeType": "SELL",
                   "volume": "0.3499",
-                  "timestamp": 1500000000000
+                  "timestamp": "1500000000000"
                   },
                   ...
              ]
@@ -1133,7 +1133,7 @@ POST
 {
     "common":{
         "accesskey" : "1900000109",            // 通行证
-        "timestamp": 1500000000000,            // 时间戳
+        "timestamp": "1500000000000",            // 时间戳
         "sign":"sdfsdfa1231231sdfsdfsd"        // MD5加密签名
     },
   "data":{
@@ -1149,7 +1149,7 @@ POST
     "code":"1000",
     "msg":"success",
     "data":{
-            "timestamp":1500000000000,
+            "timestamp":"1500000000000",
             "result":[
                 {
                   "symbol": "BTC/USD",						//交易对
