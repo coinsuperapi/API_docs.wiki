@@ -657,7 +657,6 @@ POST
 | fee               | 交易手续费                                    |
 | state             | 委托单状态  UNDEAL:未成交，PARTDEAL:部分成交，DEAL:完全成交，CANCEL: 已撤销 |
 | matchType         | 匹配类型：PASSIVE-被动匹配，ACTIVE-主动匹配            |
-| dealNo            | 交易单号                                     |
 | symbol            | 交易对                                      |
 | detail            | 交易明细                                     |
 | utcDeal           | 交易时间戳(毫秒级)                               |
@@ -701,7 +700,6 @@ POST
                                     "state":"DEAL",                            //委托单状态
                                     "detail":[
                                                 {
-                                                    "dealNo":1584778236014006273, //交易单号
                                                     "matchType":"PASSIVE",        //匹配类型
                                                     "price": "0.00213640",        //交易价格
                                                     "volume": "0.42220000",       //成交数量
