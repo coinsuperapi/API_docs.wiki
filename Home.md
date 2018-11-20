@@ -733,7 +733,7 @@ POST
 | orderType         | 委托单类型 MKT-市价，LMT-限价                      |
 | fee               | 交易手续费                                    |
 | state             | 委托单状态  UNDEAL:未成交，PARTDEAL:部分成交，DEAL:完全成交，CANCEL: 已撤销 |
-| matchType         | 匹配类型：PASSIVE-被动匹配，ACTIVE-主动匹配            |
+| matchType         | 匹配类型：MAKER-被动匹配，TAKER-主动匹配            |
 | symbol            | 交易对                                      |
 | detail            | 交易明细                                     |
 | utcDeal           | 交易时间戳(毫秒级)                               |
@@ -777,7 +777,7 @@ POST
                                     "state":"DEAL",                            //委托单状态
                                     "detail":[
                                                 {
-                                                    "matchType":"PASSIVE",        //匹配类型
+                                                    "matchType":"MAKER",        //匹配类型
                                                     "price": "0.00213640",        //交易价格
                                                     "volume": "0.42220000",       //成交数量
                                                     "utcDeal":"123123412"         //交易时间
