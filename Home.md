@@ -89,7 +89,7 @@ Exchange API 是交易所面向外部开发者提供的开发接口。
 5. 当前支持symbol，请通过[可交易的交易对列表]接口查询；
 ```
 
-参数签名规范
+[开通API](https://www.coinsuper.com/setting/apiCenter)
 
 ##### 签名描述 
 
@@ -731,9 +731,10 @@ POST
 | volume            | 成交数量                                     |
 | action            | 买卖类型 SELL-卖，BUY-买                        |
 | orderType         | 委托单类型 MKT-市价，LMT-限价                      |
-| fee               | 交易手续费                                    |
+| fee               | 交易手续费（以detail交易明细中的手续费为准）                |
+| feeCurrency       | 交易手续费币种                                  |
 | state             | 委托单状态  UNDEAL:未成交，PARTDEAL:部分成交，DEAL:完全成交，CANCEL: 已撤销 |
-| matchType         | 匹配类型：MAKER-被动匹配，TAKER-主动匹配            |
+| matchType         | 匹配类型：MAKER-被动匹配，TAKER-主动匹配               |
 | symbol            | 交易对                                      |
 | detail            | 交易明细                                     |
 | utcDeal           | 交易时间戳(毫秒级)                               |
@@ -780,7 +781,9 @@ POST
                                                     "matchType":"MAKER",        //匹配类型
                                                     "price": "0.00213640",        //交易价格
                                                     "volume": "0.42220000",       //成交数量
-                                                    "utcDeal":"123123412"         //交易时间
+                                                    "utcDeal":"123123412",        //交易时间
+                                                    "fee":"0.01",               //交易手续费
+                                                    "feeCurrency":"BTC"        //手续费币种
                                                 },
                                                 ...
                                             ]    
@@ -907,7 +910,8 @@ POST
 | quantityRemaining | 剩余数量                                     |
 | amount            | 委托金额                                     |
 | amountRemaining   | 剩余金额                                     |
-| fee               | 手续费                                      |
+| fee               | 手续费（以detail交易明细中的手续费为准）                  |
+| feeCurrency       | 交易手续费币种                                  |
 | symbol            | 交易对                                      |
 | utcUpdate         | 最后成交时间戳(毫秒级)                             |
 | utcCreate         | 委托时间戳(毫秒级)                               |
@@ -965,14 +969,18 @@ POST
                                       "matchType": "ACTIVE",
                                       "price": "0.00001000",
                                       "utcDeal": "1500000000000",
-                                      "volume": "1.4266"
+                                      "volume": "1.4266",
+                                      "fee":"0.01",
+                                      "feeCurrency":"BTC"
                                   },
                                   {
                                       "dealNo": "24234212312",
                                       "matchType": "PASSIVE",
                                       "price": "0.00001000",
                                       "utcDeal": "1500000000000",
-                                      "volume": "0.00001000"
+                                      "volume": "0.00001000",
+                                      "fee":"0.01",
+                                      "feeCurrency":"BTC"
                                   }
                               ],
                         },
@@ -1013,19 +1021,21 @@ POST
 
  响应参数: 
 
-| 字段名       | 描述                            |
-| --------- | ----------------------------- |
-| timestamp | 时间戳(毫秒数)                      |
-| result    | 返回结果                          |
-| orderNo   | 委托单号                          |
-| action    | 买卖类型 SELL-卖，BUY-买             |
-| orderType | 委托单类型 MKT-市价，LMT-限价           |
-| symbol    | 交易对                           |
-| matchType | 匹配类型：PASSIVE-被动匹配，ACTIVE-主动匹配 |
-| dealNo    | 交易单号                          |
-| volume    | 成交数量                          |
-| price     | 交易价格                          |
-| utcDeal   | 交易时间戳(毫秒级)                    |
+| 字段名         | 描述                            |
+| ----------- | ----------------------------- |
+| timestamp   | 时间戳(毫秒数)                      |
+| result      | 返回结果                          |
+| orderNo     | 委托单号                          |
+| action      | 买卖类型 SELL-卖，BUY-买             |
+| orderType   | 委托单类型 MKT-市价，LMT-限价           |
+| symbol      | 交易对                           |
+| matchType   | 匹配类型：PASSIVE-被动匹配，ACTIVE-主动匹配 |
+| dealNo      | 交易单号                          |
+| volume      | 成交数量                          |
+| price       | 交易价格                          |
+| fee         | 交易手续费                         |
+| feeCurrency | 交易手续费币种                       |
+| utcDeal     | 交易时间戳(毫秒级)                    |
 
  请求示例： 
 
@@ -1062,7 +1072,9 @@ POST
                           "action":"SELL",              //买卖类型
                           "price": "0.00213640",        //交易价格
                           "volume": "0.42220000",       //成交数量
-                          "utcDeal": "123123412"        //交易时间
+                          "utcDeal": "123123412",        //交易时间
+                          "fee":"0.01",				   //交易手续费
+                          "feeCurrency":"USD"		    //手续费币种
                         },
                         ...
 
