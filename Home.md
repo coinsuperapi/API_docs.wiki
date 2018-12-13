@@ -631,7 +631,7 @@ POST
 | action            | 买卖类型 SELL-卖，BUY-买                        |
 | orderType         | 委托单类型 MKT-市价，LMT-限价                      |
 | priceLimit        | 委托价格                                     |
-| state             | 委托单状态  UNDEAL:未成交，PARTDEAL:部分成交，DEAL:完全成交，CANCEL: 已撤销 |
+| state             | 委托单状态  UNDEAL:未成交，PARTDEAL:部分成交，DEAL:完全成交，CANCEL: 已撤销，PROCESSING：处理中 |
 | quantity          | 委托数量                                     |
 | quantityRemaining | 剩余数量                                     |
 | amount            | 委托金额                                     |
@@ -733,7 +733,7 @@ POST
 | orderType         | 委托单类型 MKT-市价，LMT-限价                      |
 | fee               | 交易手续费（以detail交易明细中的手续费为准）                |
 | feeCurrency       | 交易手续费币种                                  |
-| state             | 委托单状态  UNDEAL:未成交，PARTDEAL:部分成交，DEAL:完全成交，CANCEL: 已撤销 |
+| state             | 委托单状态  UNDEAL:未成交，PARTDEAL:部分成交，DEAL:完全成交，CANCEL: 已撤销，PROCESSING：处理中 |
 | matchType         | 匹配类型：MAKER-被动匹配，TAKER-主动匹配               |
 | symbol            | 交易对                                      |
 | detail            | 交易明细                                     |
