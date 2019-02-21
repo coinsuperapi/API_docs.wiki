@@ -287,7 +287,7 @@ POST
             "result":{
                         "userNo":"12345",
                         "email":"demouser@demo.domain",
-                        "asset"{
+                        "asset":{
                                 "USD":
                                     {
                                         "total":"123",
